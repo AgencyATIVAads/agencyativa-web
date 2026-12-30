@@ -1,382 +1,483 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ATIVA | Marketing Digital</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/35bb009b59.js" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Agency Ativa — Marketing, apps e inteligencia artificial para empresas, negocios, locales y autónomos.">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://agencyativa.com/">
+<title>Agency Ativa | Marketing, apps e IA para negocios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#171a38; --navy2:#20244a; --ink:#23264a; --muted:#5c6080;
+    --pink:#e86ec7; --violet:#8b7cf0; --cyan:#45c8dc;
+    --bg:#f7f5fd; --card:#ffffff; --line:#e6e2f5;
+    --grad:linear-gradient(92deg,var(--pink),var(--violet) 52%,var(--cyan));
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;overflow-anchor:none;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.12;margin:0;color:var(--navy)}
+  h2{font-size:clamp(1.9rem,4.5vw,2.7rem)}
+  .grad{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:1.06rem;max-width:62ch}
+  section{padding:64px 0}
+  .sec-head{margin-bottom:32px}
+  .sec-head .lead{margin:12px 0 0}
+
+  /* Header */
+  header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
+  .brand{text-decoration:none;line-height:0;display:inline-flex;align-items:center;flex:0 0 auto}
+  .brand img{width:auto;height:58px}
+  nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  nav a{text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+  nav a:hover{background:rgba(255,255,255,.1)}
+  nav a.cta{background:var(--grad);color:#fff}
+
+  /* Hero */
+  .hero{padding:56px 0 64px;background:
+    radial-gradient(560px 380px at 88% 8%,rgba(232,110,199,.22),transparent 65%),
+    radial-gradient(640px 420px at 100% 90%,rgba(69,200,220,.20),transparent 65%),
+    linear-gradient(180deg,#fdfaff,var(--bg))}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+  .hero h1{font-size:clamp(2.15rem,5.2vw,3.55rem)}
+  .hero .lead{margin:20px 0 0;font-size:1.13rem}
+  .frase{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.25rem,2.6vw,1.55rem);margin:22px 0 0;color:var(--navy)}
+  .frase .grad{font-style:italic}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 24px;border-radius:999px;
+    font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+  .btn-main{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(139,124,240,.35)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+  .chips li{background:#fff;border:1px solid var(--line);border-radius:999px;font-size:.88rem;font-weight:600;color:var(--muted)}
+  .chips a{display:inline-flex;align-items:center;min-height:40px;padding:7px 14px;border-radius:999px;text-decoration:none;color:inherit}
+  .chips a:hover{background:#f1edfd;color:var(--navy)}
+  .chips a:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .duo figure{margin:0;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(23,26,56,.16)}
+  .duo figure:nth-child(2){transform:translateY(26px)}
+  .duo img{width:100%;aspect-ratio:3/4.1;object-fit:cover}
+  .duo .yolanda img{object-position:50% 18%}
+  .duo .eros img{object-position:50% 12%}
+  .duo figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;color:#fff;font-weight:700;
+    background:linear-gradient(180deg,transparent,rgba(23,26,56,.82))}
+  .duo figcaption small{display:block;font-weight:500;font-size:.82rem;color:#e3e5ff}
+
+  /* Servicios */
+  .destacados{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  .big{border-radius:var(--radius);padding:30px;color:#fff;position:relative;overflow:hidden}
+  .big.apps{background:linear-gradient(135deg,#2a2e5e,#4b3f9e 60%,#7a5fd0)}
+  .big.ia{background:linear-gradient(135deg,#173a5e,#1d6f8e 55%,#2aa5b8)}
+  .big .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .big h3{font-family:"Playfair Display",serif;font-size:1.75rem;margin:16px 0 10px;line-height:1.2}
+  .big p{margin:0;color:#eef0ff;max-width:46ch}
+  .big ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .big li{padding-left:26px;position:relative}
+  .big li::before{content:"✓";position:absolute;left:0;font-weight:800;color:#ffd7f2}
+  .big.ia li::before{color:#bdf0fa}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#f1edfd;color:var(--violet)}
+  .card .ico svg{width:24px;height:24px}
+  .card h3{margin:16px 0 8px;font-size:1.13rem;color:var(--navy)}
+  .card p{margin:0;color:var(--muted);font-size:.97rem}
+
+  /* Para quién + cómo */
+  .band{background:var(--navy);color:#fff}
+  .band h2{color:#fff}
+  .band .lead{color:#c6c9ea}
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .who article{background:var(--navy2);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:26px;scroll-margin-top:100px}
+  .who article:target{border-color:var(--pink);box-shadow:0 0 0 2px rgba(232,110,199,.55)}
+  .who h3{margin:0 0 8px;font-size:1.15rem}
+  .who p{margin:0;color:#c6c9ea;font-size:.97rem}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:paso}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .step::before{counter-increment:paso;content:counter(paso);display:grid;place-items:center;width:38px;height:38px;
+    border-radius:50%;background:var(--grad);color:#fff;font-weight:800;margin-bottom:14px}
+  .step h3{margin:0 0 6px;color:var(--navy)}
+  .step p{margin:0;color:var(--muted);font-size:.95rem}
+
+  /* Fundadores */
+  .founders{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:820px}
+  .person{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+  .person img{width:100%;aspect-ratio:4/4.4;object-fit:cover}
+  .person .y-img{object-position:50% 15%}
+  .person .e-img{object-position:50% 10%}
+  .person div{padding:20px 24px 24px}
+  .person h3{margin:0;font-family:"Playfair Display",serif;font-size:1.5rem;color:var(--navy)}
+  .person p{margin:4px 0 0;color:var(--muted);font-weight:600}
+  .person p span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* FAQ */
+  details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;color:var(--navy);padding:16px 0;min-height:44px}
+  details p{margin:0 0 18px;color:var(--muted);max-width:70ch}
+
+  /* Contacto: el formulario es el protagonista */
+  .contact-section,.contact-page{background:
+    radial-gradient(560px 380px at 88% 0%,rgba(232,110,199,.20),transparent 65%),
+    radial-gradient(640px 420px at 4% 100%,rgba(69,200,220,.18),transparent 65%),
+    linear-gradient(180deg,#fdfaff,var(--bg))}
+  .contact-page{padding:52px 0 72px}
+  .contact-wrap{max-width:900px}
+  .contact-head{text-align:center;margin-bottom:34px}
+  .contact-head h1{font-size:clamp(2.15rem,5.2vw,3.3rem)}
+  .contact-head h2{font-size:clamp(2.1rem,5vw,3.1rem)}
+  .contact-head .lead{margin:14px auto 0;font-size:1.13rem}
+  form{background:#fff;border:1px solid var(--line);border-radius:28px;padding:42px;display:grid;gap:24px;
+    position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(23,26,56,.12)}
+  form::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--grad)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  label{font-weight:700;color:var(--navy);display:grid;gap:9px;font-size:1rem}
+  label small{font-weight:500;color:var(--muted)}
+  input,select,textarea{font:inherit;font-size:1.05rem;font-weight:400;color:var(--ink);border:1.5px solid var(--line);
+    border-radius:16px;padding:16px 18px;min-height:58px;background:#fcfbff;width:100%}
+  textarea{min-height:140px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--violet);outline-offset:1px;border-color:transparent}
+  .form-note{margin:0;font-size:.95rem;color:var(--muted)}
+  .sent{display:none;background:#eefaf3;border:1px solid #bfe8cf;color:#1d5c38;border-radius:14px;padding:14px 16px;font-weight:600}
+  .sent.show{display:block}
+  .sent.error{background:#fdf0f0;border-color:#f2c4c4;color:#8c2b2b}
+  .req{color:var(--pink);font-weight:800}
+  .privacy{display:flex;gap:12px;align-items:flex-start;font-weight:500;color:var(--muted);font-size:.98rem;line-height:1.5;
+    background:#f7f5fd;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .privacy input{width:22px;height:22px;min-height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--violet);padding:0}
+  .privacy a{color:var(--navy);font-weight:700}
+  form .btn{width:100%;min-height:62px;font-size:1.13rem}
+  .contact-frase{text-align:center;margin-top:32px}
+  .contact-alt{text-align:center;color:var(--muted);margin:22px auto 0;font-size:.98rem;line-height:1.9;max-width:70ch}
+  .contact-alt a{font-weight:700;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--pink);white-space:nowrap}
+
+  /* Páginas de formulario y gracias */
+  .page-hero{padding:56px 0 40px;background:
+    radial-gradient(560px 380px at 88% 8%,rgba(232,110,199,.22),transparent 65%),
+    radial-gradient(640px 420px at 100% 90%,rgba(69,200,220,.20),transparent 65%),
+    linear-gradient(180deg,#fdfaff,var(--bg))}
+  .page-hero h1{font-size:clamp(2.15rem,5.2vw,3.3rem)}
+  .page-hero .lead{margin:18px 0 0;font-size:1.13rem}
+  .thanks-hero{padding:56px 0 72px}
+  .thanks-card{max-width:760px;margin-inline:auto;text-align:center;background:#fff;border:1px solid var(--line);
+    border-radius:26px;padding:44px 40px;box-shadow:0 18px 40px rgba(23,26,56,.10)}
+  .thanks-card .check{width:64px;height:64px;border-radius:50%;background:var(--grad);display:grid;place-items:center;
+    margin:0 auto 22px;color:#fff}
+  .thanks-card .check svg{width:32px;height:32px}
+  .thanks-card .lead{margin:18px auto 0}
+  .thanks-card p{color:var(--muted);max-width:58ch;margin:14px auto 0}
+  .thanks-card .frase{color:var(--navy);margin-top:24px}
+  .thanks-actions{justify-content:center}
+
+  footer{background:var(--navy);color:#c6c9ea;padding:38px 0}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer .brand img{height:68px}
+  footer a{color:#fff;font-weight:600;text-decoration:none;padding:8px 4px;display:inline-block}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+
+  @media (max-width:860px){
+    section{padding:48px 0}
+    .hero{padding:38px 0 52px}
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    form{padding:32px 28px}
+    .destacados,.founders{grid-template-columns:1fr}
+    .grid,.who{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    nav a:not(.cta){display:none}
+    .brand img{height:50px}
+    footer .brand img{height:60px}
+    .duo figure:nth-child(2){transform:translateY(16px)}
+  }
+  @media (max-width:640px){
+    .form-row{grid-template-columns:1fr}
+    .contact-page{padding:40px 0 56px}
+  }
+  @media (max-width:480px){
+    .steps{grid-template-columns:1fr}
+    .actions .btn{flex:1}
+    form{padding:28px 20px;gap:20px}
+    .form-row{gap:20px}
+    .thanks-card{padding:34px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="Agency Ativa, inicio"><img src="assets/ativa-logo.png" alt="Agency Ativa"></a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Quiénes somos</a>
+      <a href="#como">Cómo trabajamos</a>
+      <a class="cta" href="contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
 
-    <header>
-        <img src="logo-ativa.png" alt="ATIVA - Digital Marketing & Growth" class="logo">
-        <nav>
-            <a href="#inicio">Inicio</a>
-            <a href="#sobre-mi">Quiénes somos</a>
-            <div class="menu-servicios">
-    <a href="#servicios" class="servicios-link">Servicios <span>⌄</span></a>
-
-    <div class="submenu-servicios">
-        <a href="#publicidad-online">Publicidad online</a>
-        <a href="#seo">SEO</a>
-        <a href="#sem">SEM</a>
-        <a href="#rrss">Gestión de RRSS</a>
-        <a href="#diseno-web">Diseño web</a>
-        <a href="#email-marketing">Email marketing</a>
-    </div>
-</div>
-
-<a href="#como-trabajamos">Cómo trabajamos</a>
-
-            <a href="#contacto">Contacto</a>
-        </nav>
-    </header>
-
-    <main>
-
-        <section id="inicio">
-
-    <div class="hero-contenido">
-
-        <div class="hero-texto">
-
-
-            <h2>
-                Estamos cuando<br>
-                nos necesitas,<br>
-                tu negocio es<br>
-                <span class="hero-destacado">nuestro<br>
-compromiso.</span>
-            </h2>
-
-            <p class="hero-descripcion">
-                Conectamos tu negocio con las personas adecuadas mediante estrategias digitales enfocadas en crecimiento y resultados.
-            </p>
-
+<main>
+  <!-- Portada -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Marketing, apps e inteligencia artificial para que tu negocio <span class="grad">consiga más clientes</span></h1>
+        <p class="lead">Ayudamos a empresas, negocios, locales y autónomos a vender más y organizarse mejor con publicidad, webs, apps e IA hechas a medida.</p>
+        <p class="frase">«Que te vean está bien. <span class="grad">Que te elijan, está mejor</span>».</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#contacto">Quiero que me ayudéis</a>
+          <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
         </div>
-
-        <div class="hero-foto">
-    <img src="yolanda-flores.png" alt="Yolanda Flores">
-    <p class="hero-nombre">Yolanda Flores</p>
-</div>
-
-<a href="#servicios" class="hero-boton">DESCUBRE NUESTROS SERVICIOS ➜</a>
-
+        <ul class="chips">
+          <li><a href="#para-empresas">Empresas</a></li>
+          <li><a href="#para-negocios-y-locales">Negocios y locales</a></li>
+          <li><a href="#para-autonomos">Autónomos</a></li>
+        </ul>
+      </div>
+      <div class="duo">
+        <figure class="yolanda">
+          <img src="assets/yolanda-flores.jpg" alt="Yolanda Flores, fundadora de Agency Ativa">
+          <figcaption>Yolanda Flores<small>Fundadora de Agency Ativa</small></figcaption>
+        </figure>
+        <figure class="eros">
+          <img src="assets/eros-encina.jpg" alt="Eros Encina, fundador de Agency Ativa">
+          <figcaption>Eros Encina<small>Fundador de Agency Ativa</small></figcaption>
+        </figure>
+      </div>
     </div>
+  </div>
 
-</section>
+  <!-- Servicios -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Lo que hacemos <span class="grad">por tu negocio</span></h2>
+        <p class="lead">Marketing digital de siempre, y ahora también apps e inteligencia artificial para empresas, negocios, locales y autónomos que quieren crecer sin perder tiempo en tareas repetitivas.</p>
+      </div>
 
+      <div class="destacados">
+        <article class="big apps">
+          <span class="tag">Nuevo</span>
+          <h3>Apps para tu negocio</h3>
+          <p>Creamos apps sencillas y a medida para organizar citas, clientes y tareas, sin complicarte con programas enormes.</p>
+          <ul>
+            <li>Reservas y citas ordenadas</li>
+            <li>Clientes y tareas en un solo sitio</li>
+            <li>Pensada para usarla desde el móvil</li>
+          </ul>
+        </article>
+        <article class="big ia">
+          <span class="tag">Nuevo</span>
+          <h3>Inteligencia artificial para empresas</h3>
+          <p>Aplicamos la IA a tu negocio para ahorrar tiempo, atender mejor a tus clientes y vender con más orden.</p>
+          <ul>
+            <li>Menos tareas repetitivas</li>
+            <li>Respuestas y contenidos más rápidos</li>
+            <li>IA práctica, explicada sin tecnicismos</li>
+          </ul>
+        </article>
+      </div>
 
-        <section id="sobre-mi">
-            <h2 class="titulo-servicios">✦ Quiénes <span>somos</span> ✦</h2>
-            <div class="quienes-bloque quienes-bloque-1">
-
-    <div class="quienes-texto">
-
-
-        <h3 class="quienes-titulo">
-            ¿Qué es <span>ATIVA?</span>
-        </h3>
-
-        <p>
-    En ATIVA sabemos que detrás de cada negocio hay una historia, unos objetivos y muchas ganas de crecer. Por eso, nuestra misión es ayudarte a llevar tu negocio más lejos.
-</p>
-
-<p>
-    Trabajamos junto a marcas y negocios que quieren aprovechar todo el potencial del mundo digital. Nos especializamos en Facebook Ads, creando campañas estratégicas en las plataformas de Meta para llegar a las personas adecuadas y generar nuevas oportunidades de negocio.
-</p>
-
-<p>
-    Diseñamos campañas adaptadas a cada objetivo, teniendo en cuenta factores como intereses, edad, ubicación y comportamiento, para optimizar la inversión publicitaria y convertirla en resultados.
-</p>
-
-
+      <div class="grid">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l14-6v14L3 13v-2z"/><path d="M7 13v6a2 2 0 0 0 4 0v-5"/></svg></div>
+          <h3>Publicidad en Meta Ads</h3>
+          <p>Publicidad online en Facebook e Instagram para llegar a las personas adecuadas y generar nuevas oportunidades de negocio.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+          <h3>SEO</h3>
+          <p>Que te encuentren en Google cuando alguien busca lo que ofreces, sin pagar por cada visita.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div>
+          <h3>SEM</h3>
+          <p>Anuncios en buscadores para aparecer justo cuando un cliente está listo para comprar o reservar.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+          <h3>Diseño web</h3>
+          <p>Webs claras y bonitas, pensadas para que quien entra entienda qué ofreces y te contacte.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <h3>Email marketing</h3>
+          <p>Correos que fidelizan a tus clientes y ayudan a generar nuevas oportunidades de venta.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3>Redes sociales</h3>
+          <p>Contenido y gestión de tus redes para que tu negocio se vea activo, cercano y profesional.</p>
+        </article>
+      </div>
     </div>
+  </section>
 
-    <div class="quienes-imagen">
-        <img src="espacio_creativo_con_web_ativa.png"
-             alt="Estrategia de publicidad digital y Meta Ads de ATIVA">
+  <!-- Para quién -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>¿Para quién es <span class="grad">Agency Ativa</span>?</h2>
+        <p class="lead">Para quien tiene un negocio real y quiere más clientes y más orden, sin tener que aprender de marketing ni de tecnología.</p>
+      </div>
+      <div class="who">
+        <article id="para-empresas">
+          <h3>Empresas</h3>
+          <p>Publicidad, web e IA trabajando juntas para captar clientes y ahorrar tiempo al equipo.</p>
+        </article>
+        <article id="para-negocios-y-locales">
+          <h3>Negocios y locales</h3>
+          <p>Restaurantes, clínicas, tiendas y servicios que necesitan reservas, visibilidad y clientes que repitan.</p>
+        </article>
+        <article id="para-autonomos">
+          <h3>Autónomos</h3>
+          <p>Una presencia profesional y herramientas sencillas para vender sin estar pendiente de todo a la vez.</p>
+        </article>
+      </div>
     </div>
+  </section>
 
-</div>
-<div class="quienes-bloque quienes-bloque-2">
-    <div class="quienes-imagen">
-    <img src="espacio_creativo_de_marketing_pastel.png"
-         alt="Filosofía y forma de trabajar de ATIVA">
-</div>
-
-    <div class="quienes-texto">
-
-        <h3 class="quienes-titulo">
-    Una estrategia que conecta <span>todos los canales</span>
-</h3>
-
-<p>
-    Sabemos que una buena estrategia digital no depende de una sola acción. Por eso, combinamos diferentes canales y herramientas para crear estrategias más completas y orientadas a resultados.
-</p>
-
-<p>
-    SEO, SEM, gestión de redes sociales, diseño web y email marketing pueden trabajar de forma conjunta para reforzar la presencia digital de una marca y generar nuevas oportunidades.
-</p>
-
-</div>
+  <!-- Cómo trabajamos -->
+  <section id="como">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Cómo <span class="grad">trabajamos</span></h2>
+        <p class="lead">Sin soluciones genéricas: analizamos tu negocio y elegimos solo las herramientas que de verdad necesitas.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Te escuchamos</h3><p>Cuéntanos qué vendes, a quién y qué te gustaría conseguir.</p></div>
+        <div class="step"><h3>Te proponemos</h3><p>Un plan claro: qué haríamos, en qué orden y por qué.</p></div>
+        <div class="step"><h3>Lo creamos</h3><p>Campañas, web, app o IA, hechos a medida para tu negocio.</p></div>
+        <div class="step"><h3>Te acompañamos</h3><p>Revisamos qué funciona y ajustamos para seguir mejorando.</p></div>
+      </div>
     </div>
+  </section>
 
-</div>
-<p class="quienes-analizamos">
-    En ATIVA no entendemos cada canal como una acción aislada. Analizamos cada negocio para seleccionar las herramientas que realmente necesita, evitando aplicar soluciones genéricas simplemente porque funcionan para otros.
-</p>
+  <!-- Fundadores -->
+  <section id="nosotros" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Somos <span class="grad">Yolanda y Eros</span></h2>
+        <p class="lead">Agency Ativa nace de unir marketing, tecnología e inteligencia artificial para ayudar a negocios reales a conseguir clientes y trabajar con más orden. Detrás no hay un equipo anónimo: estamos nosotros dos.</p>
+      </div>
+      <div class="founders">
+        <article class="person">
+          <img class="y-img" src="assets/yolanda-flores.jpg" alt="Foto de Yolanda Flores">
+          <div>
+            <h3>Yolanda Flores</h3>
+            <p><span>Fundadora</span> de Agency Ativa</p>
+          </div>
+        </article>
+        <article class="person">
+          <img class="e-img" src="assets/eros-encina.jpg" alt="Foto de Eros Encina">
+          <div>
+            <h3>Eros Encina</h3>
+            <p><span>Fundador</span> de Agency Ativa</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<p class="quienes-analizamos">
-    Cuando los canales trabajan juntos, cada acción puede reforzar a la siguiente. Por eso analizamos, probamos y optimizamos constantemente, adaptando la estrategia a los cambios del entorno digital y a los objetivos de cada negocio.
-</p>
+  <!-- FAQ -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Preguntas <span class="grad">frecuentes</span></h2>
+      </div>
+      <details>
+        <summary>No sé qué necesito, ¿por dónde empiezo?</summary>
+        <p>Cuéntanos cómo es tu negocio y qué te gustaría conseguir. Te diremos con claridad qué te conviene primero, aunque sea algo pequeño.</p>
+      </details>
+      <details>
+        <summary>¿Qué tipo de apps hacéis?</summary>
+        <p>Apps sencillas y a medida para organizar citas, clientes y tareas del día a día, pensadas para negocios, locales y autónomos.</p>
+      </details>
+      <details>
+        <summary>¿La inteligencia artificial es para un negocio como el mío?</summary>
+        <p>Si pierdes tiempo en tareas repetitivas o tardas en responder a clientes, probablemente sí. Te lo explicamos sin tecnicismos y solo aplicamos lo que de verdad te ahorre tiempo.</p>
+      </details>
+      <details>
+        <summary>¿Puedo contratar solo una cosa, por ejemplo publicidad?</summary>
+        <p>Sí. Puedes empezar por un servicio —Meta Ads, web, redes sociales, una app o IA— y ampliar cuando veas que te funciona.</p>
+      </details>
+    </div>
+  </section>
 
-<p class="quienes-analizamos">
-    Detrás de cada proyecto hay personas. Queremos conocer tu negocio, entender qué quieres conseguir y trabajar contigo desde la cercanía, la comunicación y la transparencia. Cada marca necesita su propio camino.
-</p>
-
-        <p class="quienes-cierre">
-            <strong>Tu negocio NO es un proyecto más.</strong>
-            Cuando trabajamos contigo, tus objetivos también se convierten en los nuestros.
-        </p>
-
-        </section>
-
-            <section id="servicios">
-    <div class="servicios-contenido">
-
-        <h2 class="titulo-servicios">
-  ✦ Servicios que <span>impulsan</span> tu marca ✦
-</h2>
-
-        <div class="servicios-grid">
-
-            <div class="servicio-card" id="publicidad-online">
-                <div class="servicio-icono"><i class="fa-solid fa-bullhorn"></i></div>
-                <h3>Publicidad online</h3>
-                <p>Campañas digitales diseñadas para llegar a las personas adecuadas y generar oportunidades.</p>
-            </div>
-
-            <div class="servicio-card" id="seo">
-                <div class="servicio-icono"><i class="fa-solid fa-magnifying-glass"></i></div>
-                <h3>SEO</h3>
-                <p>Mejoramos tu posicionamiento para que tu negocio gane visibilidad.</p>
-            </div>
-
-            <div class="servicio-card" id="sem">
-                <div class="servicio-icono"><i class="fa-solid fa-arrow-trend-up"></i></div>
-                <h3>SEM</h3>
-                <p>Publicidad en buscadores para atraer clientes con intención de compra.</p>
-            </div>
-
-            <div class="servicio-card" id="rrss">
-                <div class="servicio-icono"><i class="fa-solid fa-comment"></i></div>
-                <h3>Gestión de redes sociales</h3>
-                <p>Contenido y estrategia para reforzar tu marca, conectar con tu audiencia y crear comunidad.</p>
-            </div>
-
-            <div class="servicio-card" id="diseno-web">
-                <div class="servicio-icono"><i class="fa-solid fa-globe"></i></div>
-                <h3>Diseño web</h3>
-                <p>Webs atractivas, profesionales y pensadas para convertir visitas en clientes.</p>
-            </div>
-
-            <div class="servicio-card" id="email-marketing">
-                <div class="servicio-icono"><i class="fa-solid fa-envelope"></i></div>
-                <h3>Email marketing</h3>
-                <p>Campañas de email para mantener el contacto, fidelizar y generan nuevas oportunidades.</p>
-            </div>
-
+  <!-- Contacto -->
+  <section id="contacto" class="contact-section">
+    <div class="wrap contact-wrap">
+      <div class="contact-head">
+        <h2>¿Hacemos crecer <span class="grad">tu negocio</span>?</h2>
+        <p class="lead">Cuéntanos qué necesitas en este formulario y te respondemos sin compromiso lo antes posible.</p>
+      </div>
+      <form id="contact-form" action="https://formsubmit.co/yolanda@agencyativa.com" method="POST">
+        <input type="hidden" name="_cc" value="adserospage@gmail.com">
+        <input type="hidden" name="_subject" value="Nueva solicitud desde Agency Ativa">
+        <input type="hidden" name="_next" value="https://agencyativa.com/gracias.html">
+        <p class="form-note">Todos los campos son obligatorios.</p>
+        <div class="form-row">
+          <label><span>Tu nombre <span class="req" aria-hidden="true">*</span></span>
+            <input name="nombre" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required>
+          </label>
+          <label><span>Correo o WhatsApp <span class="req" aria-hidden="true">*</span></span>
+            <input name="contacto" type="text" autocomplete="email" placeholder="Para poder responderte" required>
+          </label>
         </div>
+        <div class="form-row">
+          <label><span>Enlace de tu web <span class="req" aria-hidden="true">*</span></span>
+            <input name="web" type="text" inputmode="url" autocomplete="url" placeholder="https://tunegocio.com" required>
+          </label>
+          <label><span>¿Qué necesitas? <span class="req" aria-hidden="true">*</span></span>
+            <select name="necesidad" required>
+              <option value="" disabled selected>Elige una opción</option>
+              <option>Publicidad (Meta Ads)</option>
+              <option>Una web</option>
+              <option>Una app para mi negocio</option>
+              <option>Inteligencia artificial</option>
+              <option>Redes sociales</option>
+              <option>No lo sé, necesito consejo</option>
+            </select>
+          </label>
+        </div>
+        <label><span>Cuéntanos un poco más <span class="req" aria-hidden="true">*</span></span>
+          <textarea name="mensaje" placeholder="Qué negocio tienes y qué te gustaría conseguir…" required></textarea>
+        </label>
+        <label class="privacy">
+          <input name="privacidad" type="checkbox" value="Aceptada" required>
+          <span>He leído y acepto la <a href="politica-privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>. <span class="req" aria-hidden="true">*</span></span>
+        </label>
+        <button class="btn btn-main" type="submit">Enviar consulta</button>
+      </form>
+      <p class="contact-alt">¿Prefieres escribirnos directamente? Yolanda: <a href="mailto:yolanda@agencyativa.com">yolanda@agencyativa.com</a> · Eros: <a href="mailto:adserospage@gmail.com">adserospage@gmail.com</a> · Instagram: <a href="https://www.instagram.com/agencyativa/" target="_blank" rel="noopener">@agencyativa</a></p>
     </div>
-</section>
+  </section>
+</main>
 
-</section>
-
-<section id="como-trabajamos">
-
-    <h2 class="titulo-metodo">
-        ✦ Así trabajamos en <span>ATIVA</span> ✦
-    </h2>
-
-    <div class="metodo-grid">
-
-        <div class="metodo-card">
-            <span class="metodo-numero">01</span>
-            <h3>Analizamos tu negocio</h3>
-            <p>
-                Conocemos tu marca, objetivos, público y situación actual para detectar oportunidades reales.
-            </p>
-        </div>
-
-        <div class="metodo-card">
-            <span class="metodo-numero">02</span>
-            <h3>Diseñamos tu estrategia</h3>
-            <p>
-                Seleccionamos los canales, mensajes y acciones que mejor encajan con tus objetivos.
-            </p>
-        </div>
-
-        <div class="metodo-card">
-            <span class="metodo-numero">03</span>
-            <h3>Ponemos el plan en marcha</h3>
-            <p>
-                Activamos las campañas y acciones necesarias, midiendo desde el primer momento qué está funcionando.
-            </p>
-        </div>
-
-        <div class="metodo-card">
-            <span class="metodo-numero">04</span>
-            <h3>Medimos y optimizamos</h3>
-            <p>
-                Analizamos los resultados y realizamos ajustes continuos para mejorar el rendimiento y seguir creciendo.
-            </p>
-        </div>
-
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="index.html" aria-label="Agency Ativa, inicio"><img src="assets/ativa-logo.png" alt="Agency Ativa"></a>
+    <div class="foot-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Quiénes somos</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="mailto:yolanda@agencyativa.com">yolanda@agencyativa.com</a>
+      <a href="mailto:adserospage@gmail.com">adserospage@gmail.com</a>
+      <a href="https://www.instagram.com/agencyativa/" target="_blank" rel="noopener">@agencyativa</a>
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="politica-privacidad.html">Política de privacidad</a>
+      <a href="politica-cookies.html">Política de cookies</a>
     </div>
-
-    <div class="metodo-cta">
-        <h3>¿Preparamos una estrategia a medida para tu negocio?</h3>
-        <a href="contacto.html">Hablemos →</a>
-    </div>
-
-</section>
-
-</section>
-
-<section id="resultados">
-
-    <h2 class="titulo-resultados">
-    ✦ Resultados que marcan <span>la diferencia</span> ✦
-</h2>
-
-    <div class="resultados-grid">
-
-        <div class="resultado-item">
-            <div class="resultado-numero" data-final="16" data-prefix="+" data-suffix="%">0%</div>
-            <p>Mayor volumen de conversión</p>
-        </div>
-
-        <div class="resultado-item">
-            <div class="resultado-numero" data-final="4" data-prefix="x">x0</div>
-            <p>Aumento de la tasa de conversión</p>
-        </div>
-
-        <div class="resultado-item">
-            <div class="resultado-numero" data-final="65" data-suffix="%">0%</div>
-            <p>Disminución del coste de adquisición</p>
-        </div>
-
-    </div>
-
-</section>
-
-        <section id="contacto">
-            <h2>¿Listo/a para hacer crecer tu marca?</h2>
-            <a href="contacto.html" class="boton-hablemos">HABLEMOS →</a>
-            <div class="contacto-rapido">
-    <a href="mailto:yolanda@agencyativa.com" aria-label="Correo">
-    <img src="icono-correo.png" alt="Correo">
-</a>
-
-<a href="https://www.instagram.com/agencyativa?stkn=enZ4ZWllZGxhb3Uw&utm_source=qr" target="_blank" aria-label="Instagram">
-    <img src="icono-instagram.png" alt="Instagram">
-</a>
-
-<a href="https://wa.me/34611711583?text=Hola%20%F0%9F%98%8A%20He%20visto%20vuestra%20web%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20vuestros%20servicios%20de%20marketing%20digital." target="_blank" aria-label="WhatsApp">
-    <img src="icono-whatsapp.png" alt="WhatsApp">
-</a>
-</div>
-        </section>
-
-    </main>
-
-    <script>
-const numeros = document.querySelectorAll('.resultado-numero');
-
-const animarNumero = (elemento) => {
-    const final = parseInt(elemento.dataset.final);
-    const prefix = elemento.dataset.prefix || '';
-    const suffix = elemento.dataset.suffix || '';
-    let actual = 0;
-
-    const duracion = 1200;
-    const pasos = 40;
-    const incremento = final / pasos;
-    const intervalo = duracion / pasos;
-
-    const contador = setInterval(() => {
-        actual += incremento;
-
-        if (actual >= final) {
-            actual = final;
-            clearInterval(contador);
-        }
-
-        elemento.textContent = prefix + Math.round(actual) + suffix;
-    }, intervalo);
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            numeros.forEach(numero => animarNumero(numero));
-            observer.disconnect();
-        }
-    });
-}, { threshold: 0.4 });
-
-observer.observe(document.querySelector('#resultados'));
-</script>
-
-<footer class="footer-legal">
-    <p>© 2026 Agency ATIVA</p>
-
-    <div class="footer-legal-enlaces">
-        <a href="aviso-legal.html">Aviso legal</a>
-        <a href="politica-privacidad.html">Política de privacidad</a>
-        <a href="politica-cookies.html">Política de cookies</a>
-    </div>
+  </div>
 </footer>
-
-<!-- AVISO DE COOKIES -->
-<div id="cookie-banner" class="cookie-banner">
-    <div class="cookie-contenido">
-        <p>
-            Utilizamos cookies para mejorar tu experiencia en nuestra web.
-            Puedes aceptar o rechazar las cookies no necesarias.
-            <a href="politica-cookies.html">Política de cookies</a>
-        </p>
-
-        <div class="cookie-botones">
-            <button id="rechazar-cookies" type="button">Rechazar</button>
-            <button id="aceptar-cookies" type="button">Aceptar</button>
-        </div>
-    </div>
-</div>
-
-<script>
-    const cookieBanner = document.getElementById("cookie-banner");
-    const aceptarCookies = document.getElementById("aceptar-cookies");
-    const rechazarCookies = document.getElementById("rechazar-cookies");
-
-    if (localStorage.getItem("cookiesAgencyAtiva")) {
-        cookieBanner.style.display = "none";
-    }
-
-    aceptarCookies.addEventListener("click", function () {
-        localStorage.setItem("cookiesAgencyAtiva", "aceptadas");
-        cookieBanner.style.display = "none";
-    });
-
-    rechazarCookies.addEventListener("click", function () {
-        localStorage.setItem("cookiesAgencyAtiva", "rechazadas");
-        cookieBanner.style.display = "none";
-    });
-</script>
-
-
 </body>
 </html>
