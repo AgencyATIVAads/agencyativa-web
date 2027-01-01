@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://agencyativa.com/sitemap.xml
